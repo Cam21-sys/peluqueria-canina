@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amigo de 4 Patas • Peluquería Canina a Domicilio</title>
+  <meta name="description" content="Peluquería canina a domicilio en Bogotá. Baño, corte de pelo y uñas, limpieza de oídos. Agenda por WhatsApp al 302 813 8970." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --lila:#7e5bef;         /* principal */
+      --lila-osc:#5a3bd1;     /* acento oscuro */
+      --lavanda:#efe8ff;      /* fondo suave */
+      --rosa:#f5c6e8;         /* toque cálido */
+      --dorado:#caa45a;       /* premium */
+      --negro:#1f1f29;        /* texto fuerte */
+      --gris:#6a6a75;         /* texto secundario */
+      --blanco:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji"; color:var(--negro); background:linear-gradient(180deg, var(--lavanda), #fff 30%);} 
+    a{color:inherit}
+    img{max-width:100%; display:block}
+    .container{width:min(1120px, 92%); margin-inline:auto}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2) blur(6px);
+      background:rgba(255,255,255,.75); border-bottom:1px solid #eee;
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .logo{width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 30% 30%, var(--rosa), var(--lila)); color:#fff; box-shadow:0 6px 16px rgba(126,91,239,.35)}
+    .nav a.btn{padding:10px 16px; background:var(--lila); color:#fff; border-radius:999px; font-weight:700; text-decoration:none; box-shadow:0 8px 18px rgba(126,91,239,.35)}
+    .nav a.btn:hover{background:var(--lila-osc)}
+
+    /* Hero */
+    .hero{position:relative; overflow:hidden;}
+    .hero-inner{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center; padding:48px 0 28px}
+    .badge{display:inline-flex; gap:8px; align-items:center; background:var(--lavanda); color:var(--lila-osc); padding:6px 12px; border-radius:999px; font-weight:700; font-size:.9rem}
+    .title{font-family:Nunito, Poppins, sans-serif; font-size:clamp(28px, 4.2vw, 46px); line-height:1.08; margin:10px 0}
+    .subtitle{color:var(--gris); font-size:1.05rem}
+    .cta-row{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+    .btn-primary{background:var(--lila); color:#fff; border:none; padding:12px 18px; border-radius:12px; font-weight:800; cursor:pointer; box-shadow:0 10px 20px rgba(126,91,239,.35)}
+    .btn-primary:hover{background:var(--lila-osc)}
+    .btn-ghost{background:transparent; color:var(--lila-osc); border:2px solid var(--lila-osc); padding:10px 16px; border-radius:12px; font-weight:800; cursor:pointer}
+
+    .hero-card{position:relative; border-radius:18px; background:linear-gradient(145deg, #fff 0%, #f7f2ff 60%, #ffe9f6 100%); padding:18px; box-shadow:0 14px 40px rgba(31,31,41,.08)}
+    .dog-strip{display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+    .dog{border-radius:14px; overflow:hidden; background:#fff; aspect-ratio:1/1; display:grid; place-items:center; box-shadow:0 10px 20px rgba(0,0,0,.05)}
+    .chips{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+    .chip{background:#fff; border:1px dashed #e6defa; color:var(--lila-osc); padding:6px 10px; border-radius:999px; font-weight:700; font-size:.85rem}
+
+    /* Servicios */
+    .section{padding:54px 0}
+    .section h2{font-size:clamp(22px,3.2vw,34px); margin:0 0 14px; font-weight:800}
+    .grid{display:grid; gap:18px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{border:1px solid #eee; background:#fff; border-radius:16px; padding:18px; box-shadow:0 8px 18px rgba(0,0,0,.05)}
+    .card h3{margin:0 0 6px}
+    .price{color:var(--dorado); font-weight:800}
+
+    /* Galería */
+    .gallery{display:grid; grid-template-columns:repeat(6,1fr); gap:8px}
+    .gallery img{border-radius:12px; height:100%; object-fit:cover}
+
+    /* Reserva */
+    .booking{display:grid; grid-template-columns:1.1fr .9fr; gap:22px; align-items:start}
+    form{background:#fff; border:1px solid #eee; border-radius:16px; padding:18px; box-shadow:0 8px 18px rgba(0,0,0,.05)}
+    label{font-weight:700; font-size:.92rem}
+    .field{display:grid; gap:6px; margin-bottom:12px}
+    input,select,textarea{padding:12px 12px; border-radius:12px; border:1px solid #e7e3f8; outline:none; font:inherit}
+    input:focus,select:focus,textarea:focus{border-color:var(--lila)}
+    .note{font-size:.85rem; color:var(--gris)}
+
+    /* Footer */
+    footer{background:#0f0f14; color:#dcdce7}
+    .foot{display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:24px 0}
+    .foot a{color:#fff; text-decoration:none}
+
+    /* WhatsApp flotante */
+    .wapp{position:fixed; right:18px; bottom:18px; width:56px; height:56px; border-radius:50%; background:#25D366; color:#fff; display:grid; place-items:center; font-size:26px; box-shadow:0 12px 24px rgba(37,211,102,.45); z-index:60;}
+
+    /* Responsivo */
+    @media (max-width: 900px){
+      .hero-inner, .booking{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+      .grid-3{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <a class="wapp" href="https://wa.me/573028138970?text=Hola%20Amigo%20de%204%20Patas!%20Quiero%20agendar%20una%20cita" target="_blank" aria-label="WhatsApp">💬</a>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🐾</div>
+        <span>Amigo de 4 Patas</span>
+      </div>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        &nbsp;&nbsp;
+        <a href="#galeria">Galería</a>
+        &nbsp;&nbsp;
+        <a href="#reserva" class="btn">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="badge">✂ Peluquería canina a domicilio</span>
+        <h1 class="title">Estilo y cuidado <span style="color:var(--lila-osc)">para tu mejor amigo</span></h1>
+        <p class="subtitle">Baño, corte de pelo y uñas, limpieza de oídos. Atendemos con amor, protocolos de seguridad e higiene, y productos hipoalergénicos.</p>
+        <div class="cta-row">
+          <button class="btn-primary" onclick="goWhatsApp()">Agendar por WhatsApp</button>
+          <a class="btn-ghost" href="#servicios">Ver servicios</a>
+        </div>
+        <div class="chips">
+          <div class="chip">🚚 A domicilio</div>
+          <div class="chip">🐶 Todas las razas</div>
+          <div class="chip">🧼 Espuma y burbujas</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="dog-strip">
+          <!-- Reemplaza las rutas por tus fotos -->
+          <div class="dog"><img src="images/perro1.jpg.jpg" alt="Cliente feliz 1"/></div>
+          <div class="dog"><img src="images/perro2.jpg.jpg" alt="Cliente feliz 2"/></div>
+          <div class="dog"><img src="images/perro3.jpg.jpg" alt="Cliente feliz 3"/></div>
+          <div class="dog"><img src="images/perro4.jpg.jpg" alt="Cliente feliz 4"/></div>
+          <div class="dog"><img src="images/perro5.jpg.jpg" alt="Cliente feliz 5"/></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" class="section">
+    <div class="container">
+      <h2>Servicios</h2>
+      <p class="subtitle">Paquetes diseñados para el bienestar y la seguridad de tu mascota.</p>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Baño completo</h3>
+          <p>Shampoo hipoalergénico, secado, perfume suave y pañoleta.</p>
+          <div class="price">desde $XX.XXX</div>
+        </article>
+        <article class="card">
+          <h3>Corte de pelo</h3>
+          <p>Tijera y máquina según la raza, estilizado y retoques.</p>
+          <div class="price">desde $XX.XXX</div>
+        </article>
+        <article class="card">
+          <h3>Manicura & Oídos</h3>
+          <p>Corte y limado de uñas, limpieza de oídos y lagrimales.</p>
+          <div class="price">desde $XX.XXX</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="section" aria-label="Galería de antes y después">
+    <div class="container">
+      <h2>Galería</h2>
+      <div class="gallery" role="list">
+        <img src="images/galeria1.jpg.jpg" alt="Antes y después 1" role="listitem"/>
+        <img src="images/galeria2.jpg.jpg" alt="Antes y después 2" role="listitem"/>
+        <img src="images/galeria3.jpg.jpg" alt="Antes y después 3" role="listitem"/>
+        <img src="images/galeria4.jpg.jpg" alt="Antes y después 4" role="listitem"/>
+        <img src="images/galeria5.jpg" alt="Antes y después 5" role="listitem"/>
+        <img src="images/galeria6.jpg.jpg" alt="Antes y después 6" role="listitem"/>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserva" class="section">
+    <div class="container booking">
+      <div>
+        <h2>Agenda tu cita</h2>
+        <p class="subtitle">Responderemos por WhatsApp para confirmar disponibilidad.</p>
+        <form id="formReserva" onsubmit="return enviarWhatsApp(event)">
+          <div class="field">
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" required placeholder="Ej: Betty Roa">
+          </div>
+          <div class="field">
+            <label for="mascota">Nombre de tu mascota</label>
+            <input id="mascota" required placeholder="Ej: Max">
+          </div>
+          <div class="field">
+            <label for="serv">Servicio</label>
+            <select id="serv" required>
+              <option value="Baño completo">Baño completo</option>
+              <option value="Corte de pelo">Corte de pelo</option>
+              <option value="Corte de uñas">Corte de uñas</option>
+              <option value="Limpieza de oídos">Limpieza de oídos</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fecha">Fecha preferida</label>
+            <input id="fecha" type="date" required>
+          </div>
+          <div class="field">
+            <label for="zona">Dirección / Barrio</label>
+            <input id="zona" placeholder="Ej: Cedritos, Bogotá">
+          </div>
+          <div class="field">
+            <label for="nota">Notas</label>
+            <textarea id="nota" rows="3" placeholder="Tamaño, raza, indicaciones especiales"></textarea>
+          </div>
+          <button class="btn-primary" type="submit">Enviar por WhatsApp</button>
+          <p class="note">Al enviar, se abrirá WhatsApp con tu solicitud prellenada al <strong>+57 302 813 8970</strong>.</p>
+        </form>
+      </div>
+      <aside>
+        <div class="card">
+          <h3>¿Por qué elegirnos?</h3>
+          <ul>
+            <li>Higiene y seguridad en cada servicio 🧼</li>
+            <li>Productos hipoalergénicos 🌿</li>
+            <li>Experiencia con perros nerviosos 🐕‍🦺</li>
+            <li>Transparencia en precios y tiempos ⏱️</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <h3>Contacto directo</h3>
+          <p>Tel: <a href="tel:+573028138970">302 813 8970</a><br>Instagram: <a href="https://instagram.com/amigode4patas" target="_blank">@amigode4patas</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <p>© <span id="year"></span> Amigo de 4 Patas — Peluquería Canina a Domicilio</p>
+      <p style="text-align:right">Diseño en lila + dorado. Hecho con ❤️</p>
+    </div>
+  </footer>
+
+  <script>
+    const phone = "573028138970"; // +57 (Colombia) 302 813 8970
+
+    function goWhatsApp(){
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent("Hola, quiero agendar una cita para mi perrito 🐶")}`;
+      window.open(url, "_blank");
+    }
+
+    function enviarWhatsApp(e){
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const pet = document.getElementById('mascota').value.trim();
+      const serv = document.getElementById('serv').value;
+      const fecha = document.getElementById('fecha').value;
+      const zona = document.getElementById('zona').value.trim();
+      const nota = document.getElementById('nota').value.trim();
+
+      const msg = `Hola, soy ${nombre}. Quiero agendar *${serv}* para mi mascota ${pet} el ${fecha}. Zona: ${zona || '—'}. ${nota ? '\nNotas: ' + nota : ''}`;
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+      return false;
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
